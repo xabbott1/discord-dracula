@@ -10,7 +10,7 @@
 		"launchDiscord": "node ./scripts/launchDiscord.js",
 		"lint": "stylelint \"./src/**.scss\"",
 		"lint:fix": "pnpm lint --fix",
-		"test": "node --test scripts/",
+		"test": "node --test scripts/benchmark.test.js",
 		"watch": "pnpm dev --watch"
 	},
 	"devDependencies": {
