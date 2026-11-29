@@ -75,10 +75,14 @@ $ pnpm watch
 ```
 
 Before running the final command, copy the `.env.example` file to `.env`, and populate
-the `THEME_DIR` variable with a path to your client mod's `themes` directory.
+the `THEMES_DIR` variable with a path to your client mod's `themes` directory.
 This is to allow for hot-reloading the compiled theme.
 After running `pnpm watch`, any changes inside the `src` directory will cause the
 theme to be recompiled and reapplied.
+
+To benchmark selectors against a live client, also set `DISCORD_EXE` in `.env`, run
+`pnpm launchDiscord` (this restarts Discord with the Chrome debug port open), then
+run `pnpm bench` while the Discord window you want to measure is visible.
 
 ## ♡ publishing
 
@@ -87,7 +91,7 @@ theme to be recompiled and reapplied.
 `builds` branch, which GitHub Pages serves.
 
 If Actions is disabled on a fork, commit those two files to the `builds` branch
-manually.
+manually. The workflow creates the `builds` branch if it does not exist yet.
 
 [//]: # (@formatter:off)
 
