@@ -1,6 +1,6 @@
 import {copyFileSync, existsSync} from "node:fs";
 import {basename, join} from "node:path";
-import {execSync, spawn} from "node:child_process";
+import {execFileSync, execSync, spawn} from "node:child_process";
 import chalk from "chalk";
 import dotenv from "dotenv";
 import * as os from "node:os";
@@ -78,6 +78,8 @@ try {
 	proc.unref();
 
 	console.log(dateHeader() + chalk.green(" Successfully launched Discord with flags!"));
+	console.log(dateHeader() + chalk.yellow(" Debug port 9222 is open on localhost. "
+		+ "Quit Discord once you are done benchmarking."));
 } catch (e) {
 	console.log(e);
 	console.log();
@@ -99,18 +101,20 @@ async function getPidsByExecutablePath(execPath) {
 		command = `powershell -Command "Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -eq '${execPath}' } | Select-Object -ExpandProperty ProcessId"`;
 	} else if (platform === 'darwin') {
 		throw "macOS support is unimplemented!";
-	} else {
-		const escaped = execPath.replace(/(["'$`\\])/g, '\\$1');
-		command = `pidof '${escaped}' | sed 's/ /\\n/'`;
 	}
 
-	const stdout = execSync(command, {
-		stdio: ["ignore", null, "inherit"], // stdin, stdout, stderr
-	}).toString();
+	let stdout;
+	try {
+		stdout = command
+			? execSync(command, {stdio: ["ignore", null, "inherit"]}).toString()
+			// pidof exits with 1 when nothing matches, which is the normal case.
+			: execFileSync("pidof", [execPath], {stdio: ["ignore", null, "inherit"]}).toString();
+	} catch {
+		return [];
+	}
 
 	return stdout
-		.trim()
-		.split('\n')
+		.split(/\s+/)
 		.map(pid => pid.trim())
 		.filter(Boolean);
 }
