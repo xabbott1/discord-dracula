@@ -1,13 +1,12 @@
 # ₊˚ discord-dracula ˚₊
 
-cute dracula theme for discord~
-
-partially restores the old layout prior to the *visual refresh*
+A cute Dracula theme for Discord, which partially restores the old layout from
+before the *visual refresh*.
 
 <img src=".github/assets/showcase_1.webp" alt="Theme preview of the chat">
 
 <details>
-<summary><b>Additional Screenshots</b></summary>
+<summary><b>More screenshots</b></summary>
 <br/>
 <img src=".github/assets/showcase_2.webp" alt="Another preview of the chat">
 <br/><br/>
@@ -16,37 +15,54 @@ partially restores the old layout prior to the *visual refresh*
 <img src=".github/assets/showcase_4.webp" alt="Theme preview of the chat">
 </details>
 
-## ♡ maintained fork
+## Requirements
 
-This is a maintained fork of [`rushiiMachine/discord-dracula`], originally
-created by rushii. The upstream theme is no longer maintained, so this fork
-carries compatibility updates for current Discord versions. Guild-bar
-compatibility is based on the actively maintained [`scattagain/VencordStuff`].
+- A client that can load custom CSS: [Vencord], [Vesktop] or [BetterDiscord].
+  The stock Discord client cannot load themes.
+- **Dark mode.** Only Discord's dark themes are styled.
 
-Maintained by [`xabbott`].
+## Installation
 
-## ♡ installation
+Pick one of the two options below. Do not use both at the same time.
 
-Add the following snippet **to the top** of your custom css, and **enable dark mode**:
+### Option 1: custom CSS (recommended)
+
+Paste this at the **top** of your client's custom CSS, so it loads before your
+own tweaks:
 
 ```css
 @import url("https://xabbott1.github.io/discord-dracula/main.css");
 ```
 
-Alternatively, you can download [`dracula.theme.css`] and add it to your
-client mod's `themes` folder! (right-click > *Save As*)
+| Client        | Where                             |
+| ------------- | --------------------------------- |
+| Vencord       | Settings → Vencord → Custom CSS   |
+| Vesktop       | Settings → Vencord → Custom CSS   |
+| BetterDiscord | Settings → Custom CSS             |
 
-If using Vencord, it is recommended to enable the `PlainFolderIcon` plugin in order
-to always display the folder icons shown in the screenshots!
+This version points at the published stylesheet, so theme updates arrive on
+their own.
 
----
+### Option 2: theme file
 
-If you like what you see, please consider [sponsoring me ♡] on GitHub, or leaving a star!
+Download [`dracula.theme.css`] and put it in your client's themes folder, then
+enable **dracula** in the themes list:
+
+| Client        | Where                                              |
+| ------------- | -------------------------------------------------- |
+| Vencord       | Settings → Vencord → Themes → *Open Themes Folder* |
+| Vesktop       | Settings → Vencord → Themes → *Open Themes Folder* |
+| BetterDiscord | Settings → Themes → *Open Theme Folder*            |
+
+### Recommended plugin
+
+With Vencord or Vesktop, enable the **PlainFolderIcon** plugin to get the folder
+icons shown in the screenshots.
 
 ### Experiments plugin
 
-If you are using the Experiments plugin on Vencord with the "Toolbar Dev Menu" option
-enabled, you need to add this CSS snippet to your Custom CSS:
+If the Experiments plugin is enabled with the "Toolbar Dev Menu" option, add
+this to your custom CSS so the menu does not overlap the window buttons:
 
 ```css
 section[class^="title_"] > div > div[class^="toolbar_"]::after {
@@ -54,55 +70,90 @@ section[class^="title_"] > div > div[class^="toolbar_"]::after {
 }
 ```
 
-## ♡ credits
+## About this fork
 
-This theme is inspired by an outdated theme created by fawn: [`fawni/dracula`]!\
-Visual Refresh revert for guilds list from [`scattagain/VencordStuff`].\
-Other Visual Refresh reverts from [`MaiRiosIPla/unshittify-discord`].
+This is a maintained fork of [`rushiiMachine/discord-dracula`], originally
+created by rushii. Upstream is no longer maintained, so this fork carries
+compatibility updates for current Discord versions. The guild bar revert is
+based on the actively maintained [`scattagain/VencordStuff`].
 
-## ♡ developing
+Maintained by [`xabbott`].
 
-If you want to contribute, install [Node.js] 22+, and run the following commands:
+## Credits
+
+- Original theme: rushii ([`rushiiMachine/discord-dracula`]).
+- Inspiration: the outdated [`fawni/dracula`] theme by fawn.
+- Guild list visual-refresh revert: [`scattagain/VencordStuff`].
+- Other visual-refresh reverts: [`MaiRiosIPla/unshittify-discord`].
+- Selector benchmark: adapted from [`refact0r/system24`] (MIT).
+
+If you like the theme, consider [sponsoring rushii ♡] or leaving a star.
+
+## Developing
+
+Requires [Node.js] 22+ and pnpm 10 (the version pinned in `package.json` is used
+through corepack).
 
 ```shell
 $ git clone https://github.com/xabbott1/discord-dracula
 $ cd discord-dracula
-$ npm install --global corepack
-$ corepack install
+$ corepack enable
 $ pnpm install
-# Configure .env
+$ cp .env.example .env
+# Fill in the variables below, then:
 $ pnpm watch
 ```
 
-Before running the final command, copy the `.env.example` file to `.env`, and populate
-the `THEMES_DIR` variable with a path to your client mod's `themes` directory.
-This is to allow for hot-reloading the compiled theme.
-After running `pnpm watch`, any changes inside the `src` directory will cause the
-theme to be recompiled and reapplied.
+`.env`:
 
-To benchmark selectors against a live client, also set `DISCORD_EXE` in `.env`, run
-`pnpm launchDiscord` (this restarts Discord with the Chrome debug port open), then
-run `pnpm bench` while the Discord window you want to measure is visible.
+| Variable     | Used by                          | Meaning                                                                                                        |
+| ------------ | -------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `THEMES_DIR` | `pnpm dev`, `pnpm watch`         | Your client's `themes` folder. The compiled theme is written there as `dracula.theme.css` after every change. |
+| `DISCORD_EXE`| `pnpm launchDiscord`, `pnpm bench`| Path to Discord's or Vesktop's executable.                                                                      |
 
-## ♡ publishing
+`pnpm watch` overwrites `dracula.theme.css` in that folder with your local
+build — that is what makes hot reload work. Download the released file again if
+you want the published version back.
 
-`pnpm build` writes the compressed theme to `dist/main.css` and its source map to
-`dist/main.css.map`. The GitHub Actions workflow publishes those two files to the
-`builds` branch, which GitHub Pages serves.
+### Scripts
+
+| Command                          | What it does                                                                 |
+| -------------------------------- | ---------------------------------------------------------------------------- |
+| `pnpm watch`                     | Compile on every change and copy the result into `THEMES_DIR`                 |
+| `pnpm dev`                       | Compile once                                                                  |
+| `pnpm build`                     | Lint, then write the compressed `dist/main.css` and its source map            |
+| `pnpm lint` / `pnpm lint:fix`    | Stylelint                                                                     |
+| `pnpm test`                      | Unit tests for the benchmark's selector parser                                |
+| `pnpm launchDiscord`             | Restart Discord with the Chrome debug port open                               |
+| `pnpm bench`                     | Compile, then time every selector in the client started by `launchDiscord`    |
+
+`launchDiscord` leaves the debug port open until you quit Discord. Close the
+client after benchmarking.
+
+## Publishing
+
+`pnpm build` writes the compressed theme to `dist/main.css` and its source map
+to `dist/main.css.map`. The GitHub Actions workflow runs the tests and the
+build, then publishes those two files to the `builds` branch, which GitHub
+Pages serves at <https://xabbott1.github.io/discord-dracula/main.css>. The
+workflow creates the `builds` branch if it does not exist yet.
 
 If Actions is disabled on a fork, commit those two files to the `builds` branch
-manually. The workflow creates the `builds` branch if it does not exist yet.
+manually.
 
 [//]: # (@formatter:off)
 
+[Vencord]: https://vencord.dev
+[Vesktop]: https://github.com/Vencord/Vesktop
+[BetterDiscord]: https://betterdiscord.app
+[Node.js]: https://nodejs.org/en
 [`dracula.theme.css`]: https://github.com/xabbott1/discord-dracula/blob/master/dracula.theme.css
-[sponsoring me ♡]: https://github.com/sponsors/rushiiMachine
+[sponsoring rushii ♡]: https://github.com/sponsors/rushiiMachine
 [`rushiiMachine/discord-dracula`]: https://github.com/rushiiMachine/discord-dracula
 [`xabbott`]: https://github.com/xabbott1
 [`fawni/dracula`]: https://github.com/fawni/dracula
 [`scattagain/VencordStuff`]: https://github.com/scattagain/VencordStuff
 [`MaiRiosIPla/unshittify-discord`]: https://github.com/MaiRiosIPla/unshittify-discord
-[Node.js]: https://nodejs.org/en
+[`refact0r/system24`]: https://github.com/refact0r/system24
 
 [//]: # (@formatter:on)
-
