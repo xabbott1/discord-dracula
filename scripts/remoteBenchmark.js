@@ -7,7 +7,7 @@ import CDP from "chrome-remote-interface";
 
 import {clamp, dateHeader} from "./utils.js";
 
-const cssPath = join(import.meta.dirname, "../dist/dev.css");
+const cssPath = join(import.meta.dirname, "../dist/main.css");
 const outCsvPath = join(import.meta.dirname, "../benchmark.csv");
 const benchScriptPath = join(import.meta.dirname, "./benchmark.js");
 
@@ -35,7 +35,7 @@ async function runBenchmark(client) {
 	// Run benchmarking for our built css
 	/** @type EvaluateResponse */
 	const result = await Runtime.evaluate({
-		expression: `$benchmarkSelectors(\`${css}\`)`,
+		expression: `$benchmarkSelectors(${JSON.stringify(css)})`,
 	});
 
 	/** @type string */
@@ -127,9 +127,13 @@ async function run() {
 		}
 
 		console.log(dateHeader() + chalk.red(" Failed to run benchmark!"));
+		process.exitCode = 1;
 	} finally {
 		await client?.close();
 	}
 }
 
-run().then(_ => _);
+run().catch((err) => {
+	console.error(err);
+	process.exitCode = 1;
+});

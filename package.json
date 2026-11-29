@@ -2,7 +2,7 @@
 	"name": "discord-dracula",
 	"description": "cute dracula theme for discord",
 	"type": "module",
-	"private": "true",
+	"private": true,
 	"scripts": {
 		"bench": "pnpm dev && node ./scripts/remoteBenchmark.js",
 		"build": "pnpm lint && node ./scripts/build.js",
@@ -10,6 +10,7 @@
 		"launchDiscord": "node ./scripts/launchDiscord.js",
 		"lint": "stylelint \"./src/**.scss\"",
 		"lint:fix": "pnpm lint --fix",
+		"test": "node --test scripts/",
 		"watch": "pnpm dev --watch"
 	},
 	"devDependencies": {

@@ -1,4 +1,8 @@
+import {join} from "node:path";
 import chalk from "chalk";
+import * as sass from "sass";
+
+const srcPath = join(import.meta.dirname, "../src/main.scss");
 
 export const themeHeader = `
 /**
@@ -20,4 +24,8 @@ export function dateHeader() {
 
 export function clamp(num, min, max) {
 	return Math.min(Math.max(num, min), max);
+}
+
+export function compile({style, sourceMap}) {
+	return sass.compile(srcPath, {style, sourceMap, verbose: true});
 }
