@@ -29,6 +29,9 @@ jobs:
           run_install: |
             args: [--frozen-lockfile]
 
+      - name: Test
+        run: pnpm test
+
       - name: Build Theme
         run: pnpm build
 
@@ -50,14 +53,8 @@ jobs:
       contents: write
     concurrency:
       group: "build"
-      cancel-in-progress: true
+      cancel-in-progress: false
     steps:
-      - name: Checkout builds
-        uses: actions/checkout@v4
-        with:
-          ref: builds
-          path: builds
-
       - name: Download build artifacts
         uses: actions/download-artifact@v4
         with:
@@ -66,13 +63,15 @@ jobs:
 
       - name: Deploy theme
         run: |
-          mv $GITHUB_WORKSPACE/artifacts/* $GITHUB_WORKSPACE/builds
-          cd $GITHUB_WORKSPACE/builds
+          mkdir -p builds && cd builds
+          git init -q
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git fetch -q --depth=1 origin builds 2>/dev/null || true
+          git reset -q FETCH_HEAD 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE"/artifacts/* .
 
-          git config --local user.email "actions@github.com"
-          git config --local user.name "GitHub Actions"
           git add .
-          if [[ `git status --porcelain` ]]; then
-            git commit -m "Build $GITHUB_SHA"
-            git push
+          if ! git diff --cached --quiet; then
+            git -c user.email=actions@github.com -c user.name="GitHub Actions" commit -q -m "Build $GITHUB_SHA"
+            git push origin HEAD:builds
           fi
