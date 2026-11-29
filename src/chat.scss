@@ -133,6 +133,7 @@ div[class^="channelBottomBarArea_"] > div[class^="channelTextArea_"] {
 	}
 
 	// Un-round the text field when multi-line chat input
+	// shortcut: reads Discord's inline height; re-check when the input stops un-rounding.
 	&:has(> div[class^="scrollableContainer_"] > div > div[class^="textArea_"]:not([style="height: 50px;"])) {
 		border-radius: 8px;
 	}

@@ -32,6 +32,7 @@ section[class^="title_"] {
 	border: none;
 	overflow: hidden !important;
 	background-color: var(--dracula-secondary) !important;
+	-webkit-app-region: drag;
 
 	& > div > div[class^="toolbar_"] {
 		// Spacing for the buttons that moved down as an overlay
@@ -47,6 +48,13 @@ section[class^="title_"] {
 		& > div[class^="search_"] {
 			order: -1;
 		}
+	}
+
+	// Undo drag for interactable items
+	div[class^="topic_"],
+	button[class^="followButton_"],
+	{
+		-webkit-app-region: no-drag !important;
 	}
 }
 
@@ -79,18 +87,6 @@ div[data-fullscreen][class^="base_"] > div[class^="bar_"] {
 // the two sets of window controls don't overlap.
 #app-mount:has(> div[class*="systemBar_"][class*="show_"]) div[data-fullscreen][class^="base_"] > div[class^="bar_"] {
 	display: none;
-}
-
-// Make new top app bar draggable
-section[class^="title_"] {
-	-webkit-app-region: drag;
-
-	// Undo drag for interactable items
-	div[class^="topic_"],
-	button[class^="followButton_"],
-	{
-		-webkit-app-region: no-drag !important;
-	}
 }
 
 // Better channel title/topic

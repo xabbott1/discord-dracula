@@ -11,29 +11,25 @@
 	--font-code: "Jetbrains Mono", "Source Code Pro", consolas, "Andale Mono WT", "Andale Mono",
 	"Lucida Console", "Lucida Sans Typewriter", "DejaVu Sans Mono", "Bitstream Vera Sans Mono",
 	"Liberation Mono", "Nimbus Mono L", monaco, "Courier New", courier, monospace;
-}
 
-h3[class*="text-sm/medium"],
-div[class*="text-sm/medium"],
-{
-	font-weight: 600 !important;
-}
-
-/****** Sizing ******/
-
-:root {
-	--radius-none: 0px;
+	// Sizing
 	--radius-xxs: 2px;
 	--radius-xs: 4px;
 	--radius-sm: var(--radius-xs); // Less rounding
 	--radius-md: 12px;
 	--radius-lg: 16px;
 	--radius-xl: 24px;
-	--radius-xxl: 32;
+	--radius-xxl: 32px;
 	--spacing-4: 4px;
 	--spacing-8: 8px;
 	--spacing-12: 12px;
 	--spacing-16: 16px;
+}
+
+h3[class*="text-sm/medium"],
+div[class*="text-sm/medium"],
+{
+	font-weight: 600 !important;
 }
 
 /****** Colors ******/
@@ -48,20 +44,15 @@ body,
 	// Theme color palette
 	--dracula-primary: #282a36;
 	--dracula-secondary: #242631;
-	--dracula-secondary-alpha: rgb(36 38 49 / 90%);
 	--dracula-tertiary: #20222c;
-	--dracula-tertiary-alpha: rgb(32 34 44 / 60%);
 	--dracula-primary-light: #44475a;
 	--dracula-accent: #bd93f9;
 	--dracula-accent-alpha-5: rgb(189 147 249 / 5%);
 	--dracula-accent-alpha-10: rgb(189 147 249 / 10%);
 	--dracula-accent-alpha-15: rgb(189 147 249 / 15%);
 	--dracula-accent-alpha-20: rgb(189 147 249 / 20%);
-	--dracula-accent-alpha-50: rgb(189 147 249 / 35%);
-	--dracula-accent-alpha-75: rgb(189 147 249 / 50%);
 	--dracula-accent-alpha-85: rgb(189 147 249 / 85%);
 	--dracula-accent-alpha-90: rgb(189 147 249 / 90%);
-	--dracula-accent-dark: #7b49c0;
 	--dracula-accent-light: #d4b5ff;
 
 	// BetterDiscord

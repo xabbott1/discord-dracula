@@ -159,6 +159,7 @@ nav[class*="guilds_"] {
 				height: calc(var(--guildbar-folder-size) * (2 / 3) + var(--custom-folder-preview-gap));
 
 				// Collapsed server icons (without PlainFolderIcons plugin)
+				// shortcut: Discord writes these font sizes inline; re-check if acronyms stop shrinking.
 				& > div[class*="iconSizeMini_"] {
 					width: calc(var(--guildbar-folder-size) / 3);
 					height: calc(var(--guildbar-folder-size) / 3);
